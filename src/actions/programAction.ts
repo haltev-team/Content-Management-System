@@ -92,6 +92,7 @@ export async function getProgramBySlug(slug: string) {
 
 export async function createProgram(data: ProgramCreateInput): Promise<void> {
   await prisma.program.create({ data });
+  revalidatePath("/test", "layout");
 }
 
 export async function updateProgram(id: number, data: ProgramUpdateInput): Promise<void> {
@@ -99,10 +100,12 @@ export async function updateProgram(id: number, data: ProgramUpdateInput): Promi
     where: { id },
     data: { ...data, updated_at: new Date() },
   });
+  revalidatePath("/test", "layout");
 }
 
 export async function deleteProgram(id: number): Promise<void> {
   await prisma.program.delete({ where: { id } });
+  revalidatePath("/test", "layout");
 }
 
 export async function togglePublished(id: number, is_published: boolean): Promise<void> {
@@ -110,6 +113,7 @@ export async function togglePublished(id: number, is_published: boolean): Promis
     where: { id },
     data: { is_published, updated_at: new Date() },
   });
+  revalidatePath("/test", "layout");
 }
 
 export async function toggleFeatured(id: number, is_featured: boolean): Promise<void> {
@@ -117,4 +121,5 @@ export async function toggleFeatured(id: number, is_featured: boolean): Promise<
     where: { id },
     data: { is_featured, updated_at: new Date() },
   });
+  revalidatePath("/test", "layout");
 }
