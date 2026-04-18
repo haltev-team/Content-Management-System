@@ -1,0 +1,432 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum ProgramType {
+  bootcamp
+  reguler
+  intensive
+  certification
+}
+
+enum ProgramLevel {
+  beginner
+  intermediate
+  advanced
+}
+
+enum AudienceType {
+  kids
+  professional
+  corporate
+}
+
+enum ScheduleType {
+  class
+  exam
+}
+
+enum ScheduleFormat {
+  full_day
+  night
+  weekend
+  self_paced
+}
+
+enum LeadStatus {
+  new
+  contacted
+  qualified
+  converted
+  dropped
+}
+
+enum LeadSource {
+  website
+  landing_page
+  social_media
+  referral
+  ads
+  other
+}
+
+// ============================================
+// MODELS
+// ============================================
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(100)
+  slug        String   @unique @db.VarChar(100)
+  description String?
+  icon_url    String?  @db.VarChar(500)
+  sort_order  Int      @default(0)
+  created_at  DateTime @default(now()) @db.Timestamptz
+  updated_at  DateTime @default(now()) @db.Timestamptz
+
+  programs Program[]
+
+  @@map("categories")
+}
+
+model Program {
+  id                Int          @id @default(autoincrement())
+  type              ProgramType
+  title             String       @db.VarChar(255)
+  slug              String       @unique @db.VarChar(255)
+  description       String?
+  short_description String?      @db.VarChar(500)
+  thumbnail_url     String?      @db.VarChar(500)
+  duration_weeks    Int?
+  price             Decimal?     @db.Decimal(12, 0)
+  discounted_price  Decimal?     @db.Decimal(12, 0)
+  level             ProgramLevel?
+  audience          AudienceType @default(professional)
+  category_id       Int?
+  is_featured       Boolean      @default(false)
+  is_published      Boolean      @default(false)
+  syllabus_url      String?      @db.VarChar(500)
+  prerequisites     String?
+  max_enrollment    Int?
+  created_at        DateTime     @default(now()) @db.Timestamptz
+  updated_at        DateTime     @default(now()) @db.Timestamptz
+
+  category             Category?            @relation(fields: [category_id], references: [id])
+  features             ProgramFeature[]
+  outcomes             ProgramOutcome[]
+  certification_tracks CertificationTrack[]
+  instructors          ProgramInstructor[]
+  schedules            Schedule[]
+  promotion_programs   PromotionProgram[]
+  testimonials         Testimonial[]
+  faqs                 Faq[]
+  leads                Lead[]
+
+  @@map("programs")
+}
+
+model ProgramFeature {
+  id         Int     @id @default(autoincrement())
+  program_id Int
+  feature    String  @db.VarChar(255)
+  sort_order Int     @default(0)
+
+  program Program @relation(fields: [program_id], references: [id], onDelete: Cascade)
+
+  @@map("program_features")
+}
+
+model ProgramOutcome {
+  id         Int    @id @default(autoincrement())
+  program_id Int
+  outcome    String @db.VarChar(500)
+  sort_order Int    @default(0)
+
+  program Program @relation(fields: [program_id], references: [id], onDelete: Cascade)
+
+  @@map("program_outcomes")
+}
+
+model CertificationTrack {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(255)
+  slug         String   @unique @db.VarChar(255)
+  level        String?  @db.VarChar(50)
+  description  String?
+  issuing_body String?  @db.VarChar(255)
+  badge_url    String?  @db.VarChar(500)
+  program_id   Int?
+  created_at   DateTime @default(now()) @db.Timestamptz
+
+  program      Program?                  @relation(fields: [program_id], references: [id])
+  competencies CertificationCompetency[]
+
+  @@map("certification_tracks")
+}
+
+model CertificationCompetency {
+  id                     Int    @id @default(autoincrement())
+  certification_track_id Int
+  competency             String @db.VarChar(500)
+  sort_order             Int    @default(0)
+
+  certification_track CertificationTrack @relation(fields: [certification_track_id], references: [id], onDelete: Cascade)
+
+  @@map("certification_competencies")
+}
+
+model Instructor {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(255)
+  title        String?  @db.VarChar(255)
+  bio          String?
+  photo_url    String?  @db.VarChar(500)
+  linkedin_url String?  @db.VarChar(500)
+  is_active    Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz
+
+  programs ProgramInstructor[]
+
+  @@map("instructors")
+}
+
+model ProgramInstructor {
+  program_id    Int
+  instructor_id Int
+  role          String @default("instructor") @db.VarChar(100)
+
+  program    Program    @relation(fields: [program_id], references: [id], onDelete: Cascade)
+  instructor Instructor @relation(fields: [instructor_id], references: [id], onDelete: Cascade)
+
+  @@id([program_id, instructor_id])
+  @@map("program_instructors")
+}
+
+model Schedule {
+  id                    Int             @id @default(autoincrement())
+  program_id            Int
+  type                  ScheduleType
+  format                ScheduleFormat?
+  title                 String?         @db.VarChar(255)
+  location              String?         @db.VarChar(255)
+  start_date            DateTime        @db.Date
+  end_date              DateTime?       @db.Date
+  registration_deadline DateTime?       @db.Date
+  seats_total           Int?
+  seats_filled          Int             @default(0)
+  is_open               Boolean         @default(true)
+  created_at            DateTime        @default(now()) @db.Timestamptz
+  updated_at            DateTime        @default(now()) @db.Timestamptz
+
+  program Program @relation(fields: [program_id], references: [id], onDelete: Cascade)
+
+  @@map("schedules")
+}
+
+model Promotion {
+  id             Int      @id @default(autoincrement())
+  title          String   @db.VarChar(255)
+  slug           String   @unique @db.VarChar(255)
+  description    String?
+  discount_type  String   @db.VarChar(20)
+  discount_value Decimal  @db.Decimal(12, 2)
+  banner_url     String?  @db.VarChar(500)
+  start_date     DateTime @db.Timestamptz
+  end_date       DateTime @db.Timestamptz
+  is_active      Boolean  @default(true)
+  created_at     DateTime @default(now()) @db.Timestamptz
+
+  programs PromotionProgram[]
+
+  @@map("promotions")
+}
+
+model PromotionProgram {
+  promotion_id Int
+  program_id   Int
+
+  promotion Promotion @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+  program   Program   @relation(fields: [program_id], references: [id], onDelete: Cascade)
+
+  @@id([promotion_id, program_id])
+  @@map("promotion_programs")
+}
+
+model Testimonial {
+  id               Int      @id @default(autoincrement())
+  author_name      String   @db.VarChar(255)
+  author_title     String?  @db.VarChar(255)
+  author_company   String?  @db.VarChar(255)
+  author_photo_url String?  @db.VarChar(500)
+  quote            String
+  rating           Int?
+  program_id       Int?
+  is_featured      Boolean  @default(false)
+  is_published     Boolean  @default(true)
+  created_at       DateTime @default(now()) @db.Timestamptz
+
+  program Program? @relation(fields: [program_id], references: [id])
+
+  @@map("testimonials")
+}
+
+model Partner {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(255)
+  logo_url    String? @db.VarChar(500)
+  website_url String? @db.VarChar(500)
+  sort_order  Int     @default(0)
+  is_active   Boolean @default(true)
+
+  @@map("partners")
+}
+
+model Location {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(255)
+  address     String?
+  city        String? @db.VarChar(100)
+  description String? @db.VarChar(500)
+  image_url   String? @db.VarChar(500)
+  map_embed   String?
+  phone       String? @db.VarChar(50)
+  email       String? @db.VarChar(255)
+  is_active   Boolean @default(true)
+
+  @@map("locations")
+}
+
+model Service {
+  id                Int      @id @default(autoincrement())
+  title             String   @db.VarChar(255)
+  slug              String   @unique @db.VarChar(255)
+  description       String?
+  short_description String?  @db.VarChar(500)
+  icon_url          String?  @db.VarChar(500)
+  thumbnail_url     String?  @db.VarChar(500)
+  is_published      Boolean  @default(false)
+  sort_order        Int      @default(0)
+  created_at        DateTime @default(now()) @db.Timestamptz
+  updated_at        DateTime @default(now()) @db.Timestamptz
+
+  features ServiceFeature[]
+
+  @@map("services")
+}
+
+model ServiceFeature {
+  id         Int    @id @default(autoincrement())
+  service_id Int
+  feature    String @db.VarChar(255)
+  sort_order Int    @default(0)
+
+  service Service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+
+  @@map("service_features")
+}
+
+model Faq {
+  id           Int      @id @default(autoincrement())
+  question     String
+  answer       String
+  program_id   Int?
+  sort_order   Int      @default(0)
+  is_published Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz
+
+  program Program? @relation(fields: [program_id], references: [id])
+
+  @@map("faqs")
+}
+
+model Page {
+  id               Int       @id @default(autoincrement())
+  title            String    @db.VarChar(255)
+  slug             String    @unique @db.VarChar(255)
+  content          String?
+  meta_title       String?   @db.VarChar(255)
+  meta_description String?   @db.VarChar(500)
+  og_image_url     String?   @db.VarChar(500)
+  is_published     Boolean   @default(false)
+  published_at     DateTime? @db.Timestamptz
+  created_at       DateTime  @default(now()) @db.Timestamptz
+  updated_at       DateTime  @default(now()) @db.Timestamptz
+
+  @@map("pages")
+}
+
+model Media {
+  id          Int      @id @default(autoincrement())
+  filename    String   @db.VarChar(255)
+  url         String   @db.VarChar(500)
+  alt_text    String?  @db.VarChar(255)
+  mime_type   String?  @db.VarChar(100)
+  size_bytes  BigInt?
+  uploaded_at DateTime @default(now()) @db.Timestamptz
+
+  @@map("media")
+}
+
+model NewsletterSubscriber {
+  id              Int       @id @default(autoincrement())
+  email           String    @unique @db.VarChar(255)
+  is_subscribed   Boolean   @default(true)
+  subscribed_at   DateTime  @default(now()) @db.Timestamptz
+  unsubscribed_at DateTime? @db.Timestamptz
+
+  @@map("newsletter_subscribers")
+}
+
+model CorporateInquiry {
+  id                Int      @id @default(autoincrement())
+  company_name      String   @db.VarChar(255)
+  work_email        String   @db.VarChar(255)
+  training_interest String?  @db.VarChar(255)
+  headcount         Int?
+  message           String?
+  status            String   @default("new") @db.VarChar(50)
+  submitted_at      DateTime @default(now()) @db.Timestamptz
+
+  @@map("corporate_inquiries")
+}
+
+model CarouselItem {
+  id         Int       @id @default(autoincrement())
+  title      String?   @db.VarChar(255)
+  subtitle   String?   @db.VarChar(500)
+  image_url  String    @db.VarChar(500)
+  url        String?   @db.VarChar(500)
+  url_target String    @default("_self") @db.VarChar(10)
+  sort_order Int       @default(0)
+  is_active  Boolean   @default(true)
+  start_date DateTime? @db.Timestamptz
+  end_date   DateTime? @db.Timestamptz
+  created_at DateTime  @default(now()) @db.Timestamptz
+  updated_at DateTime  @default(now()) @db.Timestamptz
+
+  @@map("carousel_items")
+}
+
+model Lead {
+  id           Int        @id @default(autoincrement())
+  name         String     @db.VarChar(255)
+  phone        String     @db.VarChar(50)
+  email        String     @db.VarChar(255)
+  program_id   Int?
+  source       LeadSource @default(website)
+  utm_source   String?    @db.VarChar(100)
+  utm_medium   String?    @db.VarChar(100)
+  utm_campaign String?    @db.VarChar(100)
+  status       LeadStatus @default(new)
+  notes        String?
+  city         String?    @db.VarChar(100)
+  current_job  String?    @db.VarChar(255)
+  motivation   String?
+  requested_at DateTime   @default(now()) @db.Timestamptz
+  contacted_at DateTime?  @db.Timestamptz
+  updated_at   DateTime   @default(now()) @db.Timestamptz
+
+  program Program? @relation(fields: [program_id], references: [id], onDelete: SetNull)
+
+  @@map("leads")
+}
+
+model SiteSetting {
+  key        String   @id @db.VarChar(100)
+  value      String
+  updated_at DateTime @default(now()) @db.Timestamptz
+
+  @@map("site_settings")
+}
