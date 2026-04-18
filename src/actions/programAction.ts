@@ -1,7 +1,7 @@
 "use server";
 
-import { Prisma, ProgramType, ProgramLevel, AudienceType } from "../generated/prisma/client";
-import { prisma } from "../lib/prisma";
+import { Prisma, ProgramType, ProgramLevel, AudienceType } from "../../generated/prisma/client";
+import { prisma } from "@/lib/prisma";
 
 export type ProgramCreateInput = {
   type: ProgramType;

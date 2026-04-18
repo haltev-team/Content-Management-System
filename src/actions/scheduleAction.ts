@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "../lib/prisma";
-import { ScheduleType, ScheduleFormat } from "../generated/prisma/client";
+import { ScheduleType, ScheduleFormat } from "../../generated/prisma/client";
 
 export type ScheduleCreateInput = {
   program_id: number;
