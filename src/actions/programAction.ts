@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { Prisma, ProgramType, ProgramLevel, AudienceType } from "../../generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
@@ -55,7 +56,7 @@ export async function getPrograms(filters: ProgramFilters = {}) {
       features: { orderBy: { sort_order: "asc" } },
       outcomes: { orderBy: { sort_order: "asc" } },
     },
-    orderBy: { created_at: "desc" },
+    orderBy: { created_at: "asc" },
   });
 }
 
@@ -89,30 +90,30 @@ export async function getProgramBySlug(slug: string) {
   });
 }
 
-export async function createProgram(data: ProgramCreateInput) {
-  return prisma.program.create({ data });
+export async function createProgram(data: ProgramCreateInput): Promise<void> {
+  await prisma.program.create({ data });
 }
 
-export async function updateProgram(id: number, data: ProgramUpdateInput) {
-  return prisma.program.update({
+export async function updateProgram(id: number, data: ProgramUpdateInput): Promise<void> {
+  await prisma.program.update({
     where: { id },
     data: { ...data, updated_at: new Date() },
   });
 }
 
-export async function deleteProgram(id: number) {
-  return prisma.program.delete({ where: { id } });
+export async function deleteProgram(id: number): Promise<void> {
+  await prisma.program.delete({ where: { id } });
 }
 
-export async function togglePublished(id: number, is_published: boolean) {
-  return prisma.program.update({
+export async function togglePublished(id: number, is_published: boolean): Promise<void> {
+  await prisma.program.update({
     where: { id },
     data: { is_published, updated_at: new Date() },
   });
 }
 
-export async function toggleFeatured(id: number, is_featured: boolean) {
-  return prisma.program.update({
+export async function toggleFeatured(id: number, is_featured: boolean): Promise<void> {
+  await prisma.program.update({
     where: { id },
     data: { is_featured, updated_at: new Date() },
   });

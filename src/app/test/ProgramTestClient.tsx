@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   createProgram,
   updateProgram,
@@ -12,7 +13,14 @@ import {
 } from "../../actions/programAction";
 import { ProgramType, ProgramLevel, AudienceType } from "../../../generated/prisma/client";
 
-type Program = Awaited<ReturnType<typeof getPrograms>>[number];
+type RawProgram = Awaited<ReturnType<typeof getPrograms>>[number];
+type Program = Omit<RawProgram, "price" | "discounted_price" | "created_at" | "updated_at" | "category"> & {
+  price: number | null;
+  discounted_price: number | null;
+  created_at: string;
+  updated_at: string;
+  category: (Omit<NonNullable<RawProgram["category"]>, "created_at" | "updated_at"> & { created_at: string; updated_at: string }) | null;
+};
 
 const EMPTY_FORM: ProgramCreateInput = {
   type: "bootcamp",
@@ -32,16 +40,16 @@ function toSlug(val: string) {
 }
 
 export default function ProgramTestClient({ initial }: { initial: Program[] }) {
+  const router = useRouter();
   const [programs, setPrograms] = useState<Program[]>(initial);
+  useEffect(() => { setPrograms(initial); }, [initial]);
   const [form, setForm] = useState<ProgramCreateInput>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function refresh() {
-    startTransition(async () => {
-      setPrograms(await getPrograms());
-    });
+    router.refresh();
   }
 
   function handleEdit(p: Program) {
