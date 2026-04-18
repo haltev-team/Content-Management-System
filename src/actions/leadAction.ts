@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "../lib/prisma";
-import { LeadStatus, LeadSource } from "../../generated/prisma/client";
+import { LeadStatus, LeadSource } from "@/generated/prisma/client";
 
 export type LeadCreateInput = {
   name: string;

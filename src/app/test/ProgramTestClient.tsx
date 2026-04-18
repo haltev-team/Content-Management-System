@@ -11,7 +11,7 @@ import {
   getPrograms,
   type ProgramCreateInput,
 } from "../../actions/programAction";
-import { ProgramType, ProgramLevel, AudienceType } from "../../../generated/prisma/client";
+import { ProgramType, ProgramLevel, AudienceType } from "@/generated/prisma/client";
 
 type RawProgram = Awaited<ReturnType<typeof getPrograms>>[number];
 type Program = Omit<RawProgram, "price" | "discounted_price" | "created_at" | "updated_at" | "category"> & {

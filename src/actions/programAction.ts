@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { Prisma, ProgramType, ProgramLevel, AudienceType } from "../../generated/prisma/client";
+import { Prisma, ProgramType, ProgramLevel, AudienceType } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
 export type ProgramCreateInput = {
