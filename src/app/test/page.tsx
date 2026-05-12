@@ -6,10 +6,10 @@ function serializePrograms(programs: Awaited<ReturnType<typeof getPrograms>>) {
     ...p,
     price: p.price ? Number(p.price) : null,
     discounted_price: p.discounted_price ? Number(p.discounted_price) : null,
-    created_at: p.created_at.toISOString(),
-    updated_at: p.updated_at.toISOString(),
+    created_at: new Date(p.created_at).toISOString(),
+    updated_at: new Date(p.updated_at).toISOString(),
     category: p.category
-      ? { ...p.category, created_at: p.category.created_at.toISOString(), updated_at: p.category.updated_at.toISOString() }
+      ? { ...p.category, created_at: new Date(p.category.created_at).toISOString(), updated_at: new Date(p.category.updated_at).toISOString() }
       : null,
   }));
 }

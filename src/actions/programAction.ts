@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { Prisma, ProgramType, ProgramLevel, AudienceType } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
@@ -37,27 +37,33 @@ export type ProgramFilters = {
 };
 
 export async function getPrograms(filters: ProgramFilters = {}) {
-  const { search, ...rest } = filters;
+  return unstable_cache(
+    async () => {
+      const { search, ...rest } = filters;
 
-  const where: Prisma.ProgramWhereInput = {
-    ...rest,
-    ...(search && {
-      OR: [
-        { title: { contains: search, mode: "insensitive" } },
-        { description: { contains: search, mode: "insensitive" } },
-      ],
-    }),
-  };
+      const where: Prisma.ProgramWhereInput = {
+        ...rest,
+        ...(search && {
+          OR: [
+            { title: { contains: search, mode: "insensitive" } },
+            { description: { contains: search, mode: "insensitive" } },
+          ],
+        }),
+      };
 
-  return prisma.program.findMany({
-    where,
-    include: {
-      category: true,
-      features: { orderBy: { sort_order: "asc" } },
-      outcomes: { orderBy: { sort_order: "asc" } },
+      return prisma.program.findMany({
+        where,
+        include: {
+          category: true,
+          features: { orderBy: { sort_order: "asc" } },
+          outcomes: { orderBy: { sort_order: "asc" } },
+        },
+        orderBy: { created_at: "asc" },
+      });
     },
-    orderBy: { created_at: "asc" },
-  });
+    ["programs", JSON.stringify(filters)],
+    { tags: ["programs"] }
+  )();
 }
 
 export async function getProgramById(id: number) {
@@ -92,7 +98,7 @@ export async function getProgramBySlug(slug: string) {
 
 export async function createProgram(data: ProgramCreateInput): Promise<void> {
   await prisma.program.create({ data });
-  revalidatePath("/test", "layout");
+  revalidateTag("programs", "max");
 }
 
 export async function updateProgram(id: number, data: ProgramUpdateInput): Promise<void> {
@@ -100,12 +106,13 @@ export async function updateProgram(id: number, data: ProgramUpdateInput): Promi
     where: { id },
     data: { ...data, updated_at: new Date() },
   });
-  revalidatePath("/test", "layout");
+  revalidateTag("programs", "max");
+
 }
 
 export async function deleteProgram(id: number): Promise<void> {
   await prisma.program.delete({ where: { id } });
-  revalidatePath("/test", "layout");
+  revalidateTag("programs", "max");
 }
 
 export async function togglePublished(id: number, is_published: boolean): Promise<void> {
@@ -113,7 +120,7 @@ export async function togglePublished(id: number, is_published: boolean): Promis
     where: { id },
     data: { is_published, updated_at: new Date() },
   });
-  revalidatePath("/test", "layout");
+  revalidateTag("programs", "max");
 }
 
 export async function toggleFeatured(id: number, is_featured: boolean): Promise<void> {
@@ -121,5 +128,5 @@ export async function toggleFeatured(id: number, is_featured: boolean): Promise<
     where: { id },
     data: { is_featured, updated_at: new Date() },
   });
-  revalidatePath("/test", "layout");
+  revalidateTag("programs", "max");
 }
