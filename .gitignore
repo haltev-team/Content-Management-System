@@ -22,7 +22,21 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+
+# editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# claude / ai tooling
+.claude/
+
+# internal docs & references (not for repo)
+docs/
+reference/
 
 # debug
 npm-debug.log*
