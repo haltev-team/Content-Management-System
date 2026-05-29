@@ -1,15 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Users, BookOpen, Award, TrendingUp } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { ArrowRight, Users, BookOpen, Award, TrendingUp, MessageCircle } from "lucide-react";
 
 const stats = [
-  { icon: Users, value: "10.000+", label: "Alumni" },
-  { icon: BookOpen, value: "50+", label: "Program" },
-  { icon: Award, value: "95%", label: "Tingkat Penempatan" },
-  { icon: TrendingUp, value: "3x", label: "Rata-rata Kenaikan Gaji" },
+  { icon: Users,      target: 10000, suffix: "+", label: "Alumni" },
+  { icon: BookOpen,   target: 50,    suffix: "+", label: "Program" },
+  { icon: Award,      target: 95,    suffix: "%", label: "Tingkat Penempatan" },
+  { icon: TrendingUp, target: 3,     suffix: "x", label: "Rata-rata Kenaikan Gaji" },
 ];
+
+function Counter({ target, suffix }: { target: number; suffix: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (!inView) return;
+    const duration = 1600;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(current));
+      }
+    }, duration / steps);
+    return () => clearInterval(timer);
+  }, [inView, target]);
+
+  return (
+    <span ref={ref}>
+      {count.toLocaleString("id-ID")}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
@@ -31,22 +63,10 @@ export default function Hero() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-sm font-medium mb-8"
-        >
-          <Sparkles className="w-4 h-4" />
-          Platform IT Learning #1 di Indonesia
-        </motion.div>
-
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
           className="text-4xl sm:text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight mb-6"
         >
           Belajar Teknologi &{" "}
@@ -58,23 +78,13 @@ export default function Hero() {
         </motion.h1>
 
         {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-gray-500 dark:text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10"
-        >
+        <p className="text-gray-500 dark:text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10">
           Kuasai skill digital terkini bersama mentor berpengalaman. Program Bootcamp, Kursus
           Reguler, dan Intensif dirancang untuk mempersiapkanmu berkarir di industri teknologi.
-        </motion.p>
+        </p>
 
         {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
           <Link
             href="/programs"
             className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/25"
@@ -83,31 +93,29 @@ export default function Hero() {
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/konsultasi"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300 font-semibold text-base hover:border-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            href="#"
+            className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-800 dark:text-white font-semibold text-base hover:bg-gray-50 dark:hover:bg-slate-700 hover:border-gray-400 dark:hover:border-slate-500 transition-colors shadow-sm"
           >
+            <MessageCircle className="w-4 h-4" />
             Konsultasi Gratis
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto"
-        >
-          {stats.map(({ icon: Icon, value, label }) => (
+        {/* Stats — animated counter */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
+          {stats.map(({ icon: Icon, target, suffix, label }) => (
             <div
               key={label}
               className="flex flex-col items-center gap-1 p-4 rounded-2xl bg-gray-50 dark:bg-slate-900/60 border border-gray-100 dark:border-slate-800/60"
             >
               <Icon className="w-5 h-5 text-cyan-500 mb-1" />
-              <span className="text-gray-900 dark:text-white font-bold text-2xl">{value}</span>
+              <span className="text-gray-900 dark:text-white font-bold text-2xl">
+                <Counter target={target} suffix={suffix} />
+              </span>
               <span className="text-gray-400 dark:text-gray-500 text-xs text-center">{label}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

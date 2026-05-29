@@ -172,3 +172,31 @@ export function getSchedulesByProgramId(programId: string): Schedule[] {
 export function getOpenSchedules(): Schedule[] {
   return schedules.filter((s) => s.is_open);
 }
+
+export type ProgramStatus = "open" | "running" | "full" | "closed";
+
+export function getProgramStatus(programId: string): ProgramStatus {
+  const list = getSchedulesByProgramId(programId);
+  if (list.length === 0) return "closed";
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Open registration with seats available
+  if (list.some((s) => s.is_open && s.seats_filled < s.seats_total)) return "open";
+
+  // Batch currently running (started, not yet ended)
+  if (
+    list.some((s) => {
+      const start = new Date(s.start_date);
+      const end = new Date(s.end_date);
+      return start <= today && today <= end;
+    })
+  )
+    return "running";
+
+  // All open batches are full
+  if (list.some((s) => s.is_open && s.seats_filled >= s.seats_total)) return "full";
+
+  return "closed";
+}

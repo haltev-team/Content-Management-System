@@ -286,6 +286,32 @@ export const programs: Program[] = [
       "Mengerjakan proyek data science mandiri",
     ],
     instructor_ids: ["ins-1"],
+    phases: [
+      {
+        phase: 1,
+        title: "Python & Tools Dasar",
+        description: "Setup environment, belajar Python dari nol, dan kenalan dengan ekosistem data science.",
+        topics: ["Python Basics", "Jupyter Notebook", "NumPy", "Pandas Dasar", "Google Colab"],
+      },
+      {
+        phase: 2,
+        title: "Analisis & Eksplorasi Data",
+        description: "Membersihkan, mengeksplorasi, dan memahami pola dari dataset nyata.",
+        topics: ["Data Cleaning", "Exploratory Data Analysis", "Pandas Lanjutan", "Statistical Summary", "Handling Missing Data"],
+      },
+      {
+        phase: 3,
+        title: "Visualisasi Data",
+        description: "Mengubah data menjadi insight visual yang mudah dipahami stakeholder.",
+        topics: ["Matplotlib", "Seaborn", "Plotly Interactive", "Dashboard Basics", "Storytelling with Data"],
+      },
+      {
+        phase: 4,
+        title: "Intro Machine Learning",
+        description: "Membangun model ML pertamamu dan memahami pipeline data science end-to-end.",
+        topics: ["Supervised Learning Basics", "Linear & Logistic Regression", "Decision Tree", "Scikit-learn", "Mini Capstone Project"],
+      },
+    ],
   },
   {
     id: "prog-6",
@@ -318,6 +344,32 @@ export const programs: Program[] = [
       "Menulis laporan keamanan profesional",
     ],
     instructor_ids: ["ins-6"],
+    phases: [
+      {
+        phase: 1,
+        title: "Networking & Security Fundamentals",
+        description: "Fondasi jaringan komputer, protokol, dan prinsip dasar keamanan informasi.",
+        topics: ["OSI Model", "TCP/IP & DNS", "Linux Command Line", "Network Scanning", "CIA Triad & Security Concepts"],
+      },
+      {
+        phase: 2,
+        title: "Threats, Vulnerabilities & Exploitation",
+        description: "Mengenal jenis ancaman siber, teknik eksploitasi, dan cara kerja attacker.",
+        topics: ["OWASP Top 10", "SQL Injection", "XSS & CSRF", "Kali Linux Tools", "Social Engineering"],
+      },
+      {
+        phase: 3,
+        title: "Penetration Testing",
+        description: "Melakukan ethical hacking terstruktur dengan metodologi profesional.",
+        topics: ["Recon & Footprinting", "Vulnerability Scanning (Nmap)", "Metasploit Framework", "Password Attacks", "Privilege Escalation Basics"],
+      },
+      {
+        phase: 4,
+        title: "Defensive Security & Reporting",
+        description: "Strategi pertahanan, incident response, dan penulisan laporan keamanan profesional.",
+        topics: ["Firewall & IDS/IPS", "Log Analysis", "Incident Response", "Security Audit Report", "CompTIA Security+ Prep"],
+      },
+    ],
   },
   {
     id: "prog-7",
@@ -352,6 +404,32 @@ export const programs: Program[] = [
       "Deploy web ke Vercel dan mobile ke Play Store",
     ],
     instructor_ids: ["ins-3", "ins-5"],
+    phases: [
+      {
+        phase: 1,
+        title: "React & TypeScript Foundation",
+        description: "Membangun fondasi kuat di React dan TypeScript sebelum masuk ke web dan mobile.",
+        topics: ["React Hooks", "TypeScript Fundamentals", "Component Architecture", "State Management (Zustand)", "Tailwind CSS"],
+      },
+      {
+        phase: 2,
+        title: "Next.js Web Development",
+        description: "Membangun aplikasi web fullstack dengan Next.js App Router dan backend API.",
+        topics: ["Next.js App Router", "Server & Client Components", "API Routes", "Authentication", "PostgreSQL & Prisma"],
+      },
+      {
+        phase: 3,
+        title: "React Native Mobile Development",
+        description: "Membangun aplikasi mobile cross-platform dengan React Native dan Expo.",
+        topics: ["React Native & Expo", "Mobile Navigation", "Device APIs (Camera, Location)", "Firebase Integration", "Push Notifications"],
+      },
+      {
+        phase: 4,
+        title: "Integration & Deployment",
+        description: "Menghubungkan web dan mobile ke backend yang sama, lalu deploy ke production.",
+        topics: ["Shared API Design", "Vercel Deployment", "Play Store Submission", "Performance Optimization", "Capstone Project"],
+      },
+    ],
   },
   {
     id: "prog-8",
@@ -384,6 +462,32 @@ export const programs: Program[] = [
       "Berpikir logis dan memecahkan masalah",
     ],
     instructor_ids: ["ins-3"],
+    phases: [
+      {
+        phase: 1,
+        title: "Intro to Coding & Scratch",
+        description: "Anak-anak berkenalan dengan dunia coding melalui visual programming yang menyenangkan.",
+        topics: ["Apa Itu Coding?", "Scratch Dasar", "Blok Perintah & Logika", "Karakter & Latar", "Project Pertama"],
+      },
+      {
+        phase: 2,
+        title: "Game & Animasi dengan Scratch",
+        description: "Membuat game sederhana dan animasi interaktif dengan Scratch.",
+        topics: ["Game Mechanics", "Skor & Level", "Animasi Karakter", "Sound & Effects", "Multiplayer Sederhana"],
+      },
+      {
+        phase: 3,
+        title: "Python Basics",
+        description: "Pengenalan Python sebagai bahasa pemrograman teks pertama anak.",
+        topics: ["Print & Input", "Variabel & Tipe Data", "Kondisi If-Else", "Perulangan (Loop)", "Fungsi Sederhana"],
+      },
+      {
+        phase: 4,
+        title: "Mini Project & Showcase",
+        description: "Anak-anak membuat proyek kreatif mandiri dan mempresentasikannya.",
+        topics: ["Pilih Proyek (Game / Animasi / App)", "Proses Desain", "Build & Debug", "Presentasi ke Orang Tua", "Sertifikat Kelulusan"],
+      },
+    ],
   },
   {
     id: "prog-9",
@@ -417,6 +521,32 @@ export const programs: Program[] = [
       "Merilis game ke itch.io atau Steam",
     ],
     instructor_ids: ["ins-3"],
+    phases: [
+      {
+        phase: 1,
+        title: "Unity & C# Fundamentals",
+        description: "Setup Unity, belajar C# sebagai bahasa scripting, dan pahami game engine basics.",
+        topics: ["Unity Interface", "C# Scripting Basics", "GameObjects & Components", "Physics Engine", "Scene Management"],
+      },
+      {
+        phase: 2,
+        title: "Game Design & Core Mechanics",
+        description: "Merancang level, karakter, dan mekanik gameplay yang engaging.",
+        topics: ["Game Design Principles", "2D Sprites & Tilemaps", "Player Controller", "Enemy AI Basics", "UI & HUD"],
+      },
+      {
+        phase: 3,
+        title: "3D Games & AI Integration",
+        description: "Pengembangan game 3D dan integrasi ML-Agents untuk NPC cerdas.",
+        topics: ["3D Modeling Integration", "Terrain & Lighting", "Unity ML-Agents", "Pathfinding (NavMesh)", "Shader Basics"],
+      },
+      {
+        phase: 4,
+        title: "Polish, Audio & Publishing",
+        description: "Finishing, optimasi performa, dan publikasi game ke platform digital.",
+        topics: ["Sound Design & BGM", "Post-Processing Effects", "Performance Optimization", "itch.io Publishing", "Game Trailer"],
+      },
+    ],
   },
   {
     id: "prog-10",
@@ -448,6 +578,32 @@ export const programs: Program[] = [
       "Menggunakan AI tools untuk efisiensi kerja",
     ],
     instructor_ids: ["ins-2"],
+    phases: [
+      {
+        phase: 1,
+        title: "Marketing Foundations & Research",
+        description: "Memahami lanskap digital marketing dan membangun strategi berbasis riset.",
+        topics: ["Digital Marketing Overview", "Target Audience Research", "Competitor Analysis", "AI for Market Research", "Content Pillar Strategy"],
+      },
+      {
+        phase: 2,
+        title: "Paid Advertising",
+        description: "Mengelola kampanye iklan berbayar di platform utama secara efektif.",
+        topics: ["Meta Ads (FB/IG)", "Google Search & Display Ads", "Budget & Bidding Strategy", "A/B Testing Ads", "TikTok Ads Basics"],
+      },
+      {
+        phase: 3,
+        title: "Content, SEO & Email",
+        description: "Membuat konten organik yang mendatangkan traffic dan leads secara konsisten.",
+        topics: ["SEO On-Page & Off-Page", "Content Writing with AI", "Email Marketing", "Landing Page Optimization", "Copywriting Framework"],
+      },
+      {
+        phase: 4,
+        title: "Analytics & Reporting",
+        description: "Mengukur performa kampanye dan mengoptimasi berdasarkan data.",
+        topics: ["Google Analytics 4", "Meta Business Suite", "Marketing Dashboard", "ROI Calculation", "Campaign Report Presentation"],
+      },
+    ],
   },
   {
     id: "prog-11",
@@ -480,6 +636,32 @@ export const programs: Program[] = [
       "Integrasi testing ke pipeline CI/CD",
     ],
     instructor_ids: ["ins-3"],
+    phases: [
+      {
+        phase: 1,
+        title: "QA Fundamentals & Manual Testing",
+        description: "Memahami peran QA dalam SDLC dan melakukan manual testing secara profesional.",
+        topics: ["Software Testing Lifecycle", "Test Plan & Test Case", "Bug Reporting (Jira)", "Functional & Regression Testing", "Agile & Scrum for QA"],
+      },
+      {
+        phase: 2,
+        title: "Automation Testing",
+        description: "Membangun automation test suite dengan Playwright dan Cypress.",
+        topics: ["Playwright Setup", "Locators & Selectors", "Test Assertions", "Cypress Basics", "Page Object Model (POM)"],
+      },
+      {
+        phase: 3,
+        title: "API & Performance Testing",
+        description: "Menguji API endpoints dan mengukur performa aplikasi di bawah beban.",
+        topics: ["REST API Testing (Postman)", "Schema Validation", "Newman CLI", "Load Testing (k6)", "Performance Metrics"],
+      },
+      {
+        phase: 4,
+        title: "CI/CD Integration & Career",
+        description: "Mengintegrasikan testing ke pipeline CI/CD dan mempersiapkan karir QA.",
+        topics: ["GitHub Actions", "Docker for Testing", "Test Reporting (Allure)", "ISTQB Exam Prep", "QA Portfolio Building"],
+      },
+    ],
   },
 ];
 

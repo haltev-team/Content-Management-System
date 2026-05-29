@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Navbar from "@/components/public/navbar/Navbar";
 import Footer from "@/components/public/footer/Footer";
 import ProgramCard from "@/components/public/program/ProgramCard";
+import Reveal from "@/components/public/shared/Reveal";
 import { programs } from "@/data/programs";
 import { categories } from "@/data/categories";
 import { Program } from "@/types";
@@ -14,6 +15,7 @@ interface Props {
     category?: string;
     level?: string;
     audience?: string;
+    q?: string;
   }>;
 }
 
@@ -23,7 +25,9 @@ export const metadata = {
 };
 
 export default async function ProgramsPage({ searchParams }: Props) {
-  const { type, category, level, audience } = await searchParams;
+  const { type, category, level, audience, q } = await searchParams;
+
+  const query = q?.trim().toLowerCase() ?? "";
 
   const filtered = programs.filter((p) => {
     if (!p.is_published) return false;
@@ -31,6 +35,10 @@ export default async function ProgramsPage({ searchParams }: Props) {
     if (category && category !== "all" && p.category_id !== category) return false;
     if (level && level !== "all" && p.level !== (level as Program["level"])) return false;
     if (audience && audience !== "all" && p.audience !== (audience as Program["audience"])) return false;
+    if (query) {
+      const haystack = `${p.title} ${p.short_description}`.toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
     return true;
   });
 
@@ -38,6 +46,7 @@ export default async function ProgramsPage({ searchParams }: Props) {
   const activeCategory = category ?? "all";
   const activeLevel = level ?? "all";
   const activeAudience = audience ?? "all";
+  const activeQuery = q ?? "";
 
   return (
     <>
@@ -50,20 +59,22 @@ export default async function ProgramsPage({ searchParams }: Props) {
             <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-blue-100 dark:bg-blue-500/5 blur-3xl" />
           </div>
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
-              <BookOpen className="w-3.5 h-3.5" />
-              {filtered.length} Program Tersedia
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Semua{" "}
-              <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
-                Program
+            <Reveal>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                <BookOpen className="w-3.5 h-3.5" />
+                {filtered.length} Program Tersedia
               </span>
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">
-              Dari bootcamp intensif hingga kursus reguler, temukan jalur belajar yang paling sesuai
-              dengan tujuan karirmu.
-            </p>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                Semua{" "}
+                <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                  Program
+                </span>
+              </h1>
+              <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">
+                Dari bootcamp intensif hingga kursus reguler, temukan jalur belajar yang paling sesuai
+                dengan tujuan karirmu.
+              </p>
+            </Reveal>
           </div>
         </section>
 
@@ -78,6 +89,7 @@ export default async function ProgramsPage({ searchParams }: Props) {
                 activeCategory={activeCategory}
                 activeLevel={activeLevel}
                 activeAudience={activeAudience}
+                activeQuery={activeQuery}
               />
             </Suspense>
           </div>
@@ -85,6 +97,9 @@ export default async function ProgramsPage({ searchParams }: Props) {
           {/* Results count */}
           <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
             Menampilkan <span className="font-semibold text-gray-900 dark:text-white">{filtered.length}</span> program
+            {activeQuery && (
+              <> untuk <span className="font-semibold text-cyan-600 dark:text-cyan-400">&quot;{activeQuery}&quot;</span></>
+            )}
           </p>
 
           {/* Grid */}

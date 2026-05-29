@@ -1,9 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Quote, Star } from "lucide-react";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SectionTitle from "@/components/public/shared/SectionTitle";
+
+const avatarUrl: Record<string, string> = {
+  "t-1": "https://randomuser.me/api/portraits/men/32.jpg",
+  "t-2": "https://randomuser.me/api/portraits/women/44.jpg",
+  "t-3": "https://randomuser.me/api/portraits/men/55.jpg",
+  "t-4": "https://randomuser.me/api/portraits/women/68.jpg",
+  "t-5": "https://randomuser.me/api/portraits/men/71.jpg",
+  "t-6": "https://randomuser.me/api/portraits/women/26.jpg",
+  "t-7": "https://randomuser.me/api/portraits/men/43.jpg",
+};
 
 export default function Testimonials() {
   const items = getFeaturedTestimonials();
@@ -24,7 +35,7 @@ export default function Testimonials() {
               key={t.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className="flex flex-col p-6 rounded-2xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-600 transition-colors"
             >
@@ -41,8 +52,14 @@ export default function Testimonials() {
               </p>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  {t.author_name.charAt(0)}
+                <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-cyan-500/20">
+                  <Image
+                    src={avatarUrl[t.id] ?? "https://randomuser.me/api/portraits/men/1.jpg"}
+                    alt={t.author_name}
+                    fill
+                    className="object-cover"
+                    sizes="40px"
+                  />
                 </div>
                 <div>
                   <p className="text-gray-900 dark:text-white font-semibold text-sm">

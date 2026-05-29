@@ -33,6 +33,71 @@ function useTheme() {
   return { dark, toggle };
 }
 
+function SimpleDropdown({ items }: { items: NavItem[] }) {
+  const [active, setActive] = useState<NavItem>(items[0]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.16 }}
+      className="absolute top-full left-0 mt-2 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
+      style={{ minWidth: 520 }}
+    >
+      <div className="w-52 flex-shrink-0 border-r border-gray-100 dark:border-slate-800 py-3">
+        {items.map((item) => {
+          const isActive = active.href === item.href;
+          return (
+            <button
+              key={item.href}
+              onMouseEnter={() => setActive(item)}
+              className={`w-full text-left flex items-center justify-between px-4 py-2.5 text-sm transition-all duration-150 ${
+                isActive
+                  ? "text-cyan-600 dark:text-cyan-400 font-semibold bg-cyan-50 dark:bg-slate-800"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800/50"
+              }`}
+            >
+              {item.label}
+              <ArrowRight
+                className={`w-3.5 h-3.5 flex-shrink-0 transition-opacity ${
+                  isActive ? "opacity-100 text-cyan-500" : "opacity-0"
+                }`}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex-1 p-5 flex flex-col justify-start">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.href}
+            initial={{ opacity: 0, x: 6 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 6 }}
+            transition={{ duration: 0.15 }}
+          >
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-2">
+              {active.label}
+            </p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
+              {active.description}
+            </p>
+            <Link
+              href={active.href}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors group"
+            >
+              Pelajari lebih lanjut
+              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
 function DropdownMenu({ items }: { items: NavItem[] }) {
   const [active, setActive] = useState<NavItem>(items[0]);
 
@@ -69,7 +134,7 @@ function DropdownMenu({ items }: { items: NavItem[] }) {
         })}
       </div>
 
-      <div className="flex-1 p-5 flex flex-col justify-center">
+      <div className="flex-1 p-5 flex flex-col justify-start">
         <AnimatePresence mode="wait">
           <motion.div
             key={active.href}
@@ -177,9 +242,11 @@ function MegaMenu() {
 
 function NavDropdownItem({
   label,
+  href,
   children,
 }: {
   label: string;
+  href?: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -200,15 +267,26 @@ function NavDropdownItem({
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <button
-        className="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2"
-        onClick={() => setOpen((p) => !p)}
-      >
-        {label}
-        <ChevronDown
-          className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+      <div className="flex items-center gap-0.5 py-2">
+        {href ? (
+          <Link
+            href={href}
+            className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+          >
+            {label}
+          </Link>
+        ) : (
+          <span className="text-sm font-medium text-gray-700 dark:text-gray-200">{label}</span>
+        )}
+        <button
+          onClick={() => setOpen((p) => !p)}
+          className="p-0.5 text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+        >
+          <ChevronDown
+            className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
       <AnimatePresence>{open && children}</AnimatePresence>
     </div>
   );
@@ -328,21 +406,27 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-6">
-            <NavDropdownItem label="Bootcamp">
+            <NavDropdownItem label="Bootcamp" href="/programs?type=bootcamp">
               <DropdownMenu items={bootcampItems} />
             </NavDropdownItem>
-            <NavDropdownItem label="Program Kursus Unggulan">
+            <NavDropdownItem label="Program Kursus Unggulan" href="/programs?type=reguler">
               <MegaMenu />
             </NavDropdownItem>
             <NavDropdownItem label="Business Solution">
-              <DropdownMenu items={businessItems} />
+              <SimpleDropdown items={businessItems} />
             </NavDropdownItem>
             <NavDropdownItem label="Sertifikasi">
-              <DropdownMenu items={sertifikasiItems} />
+              <SimpleDropdown items={sertifikasiItems} />
             </NavDropdownItem>
             <NavDropdownItem label="Belajar Mandiri">
-              <DropdownMenu items={belajarMandiriItems} />
+              <SimpleDropdown items={belajarMandiriItems} />
             </NavDropdownItem>
+            <Link
+              href="/about"
+              className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2"
+            >
+              Tentang Kami
+            </Link>
           </nav>
 
           {/* Right side */}
@@ -356,7 +440,7 @@ export default function Navbar() {
             </button>
 
             <Link
-              href="/daftar"
+              href="#"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity shadow-md shadow-blue-500/20"
             >
               Daftar Sekarang
@@ -389,9 +473,15 @@ export default function Navbar() {
               <MobileAccordion label="Business Solution" items={businessItems} />
               <MobileAccordion label="Sertifikasi" items={sertifikasiItems} />
               <MobileAccordion label="Belajar Mandiri" items={belajarMandiriItems} />
+              <Link
+                href="/about"
+                className="block py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+              >
+                Tentang Kami
+              </Link>
               <div className="pt-4">
                 <Link
-                  href="/daftar"
+                  href="#"
                   className="block w-full text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold"
                 >
                   Daftar Sekarang

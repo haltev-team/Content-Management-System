@@ -7,27 +7,27 @@ export interface NavItem {
 export const bootcampItems: NavItem[] = [
   {
     label: "AI Digital Marketing Specialist Bootcamp",
-    href: "/bootcamp/digital-marketing",
+    href: "/programs/ai-digital-marketing-bootcamp",
     description: "Kuasai strategi pemasaran digital berbasis AI — dari SEO, paid ads, hingga marketing automation selama 6 bulan.",
   },
   {
     label: "AI-Enhanced Fullstack Website Bootcamp",
-    href: "/bootcamp/fullstack-website",
+    href: "/programs/ai-fullstack-website-bootcamp",
     description: "Bangun aplikasi web fullstack production-ready dengan React, Next.js, dan Node.js dipandu AI tools.",
   },
   {
     label: "AI-Enhanced Fullstack Android Bootcamp",
-    href: "/bootcamp/fullstack-android",
+    href: "/programs/ai-fullstack-android-bootcamp",
     description: "Jadilah Android developer profesional menggunakan React Native, Firebase, dan integrasi AI modern.",
   },
   {
     label: "AI Machine Learning & Data Science Bootcamp",
-    href: "/bootcamp/machine-learning",
+    href: "/programs/ai-machine-learning-bootcamp",
     description: "Pelajari machine learning, deep learning, dan MLOps secara mendalam untuk karir di bidang AI.",
   },
   {
     label: "AI Web & Mobile Dev Bootcamp (React Stack)",
-    href: "/bootcamp/web-mobile",
+    href: "/programs/ai-web-mobile-bootcamp",
     description: "Kuasai pengembangan web dan mobile sekaligus menggunakan React dan React Native dengan bantuan AI.",
   },
 ];
@@ -112,21 +112,21 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "Beginner Level",
-        href: "/kursus/data-science/beginner",
+        href: "/programs/data-science-beginner",
         description: "Fondasi data science: statistik, Python, dan eksplorasi data dari nol.",
         technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
         outcome: "Mampu mengolah dan memvisualisasikan data secara mandiri.",
       },
       {
         label: "Intermediate Level",
-        href: "/kursus/data-science/intermediate",
+        href: "/programs/ai-machine-learning-bootcamp",
         description: "Machine learning klasik, feature engineering, dan model evaluation.",
         technologies: ["Scikit-learn", "XGBoost", "SQL", "Seaborn", "Tableau"],
         outcome: "Membangun dan mengevaluasi model ML untuk kasus bisnis nyata.",
       },
       {
         label: "Big Data Engineering",
-        href: "/kursus/data-science/big-data",
+        href: "/programs",
         description: "Arsitektur data skala besar, pipeline ETL, dan cloud data platform.",
         technologies: ["Apache Spark", "Kafka", "Airflow", "BigQuery", "dbt"],
         outcome: "Merancang pipeline data produksi skala enterprise.",
@@ -139,21 +139,21 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "Web Developer",
-        href: "/kursus/software-engineering/web",
+        href: "/programs/ai-fullstack-website-bootcamp",
         description: "Fullstack web development modern dengan React, Next.js, dan REST/GraphQL API.",
         technologies: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
         outcome: "Membangun dan men-deploy aplikasi web production-ready.",
       },
       {
         label: "Mobile App Developer",
-        href: "/kursus/software-engineering/mobile",
+        href: "/programs/ai-fullstack-android-bootcamp",
         description: "Pengembangan aplikasi Android & iOS dengan React Native dan Expo.",
         technologies: ["React Native", "Expo", "Firebase", "TypeScript", "Redux"],
         outcome: "Merilis aplikasi mobile ke Google Play & App Store.",
       },
       {
         label: "DevOps Engineer",
-        href: "/kursus/software-engineering/devops",
+        href: "/programs",
         description: "CI/CD, containerisasi, cloud infrastructure, dan monitoring produksi.",
         technologies: ["Docker", "Kubernetes", "GitHub Actions", "AWS", "Terraform"],
         outcome: "Mengelola infrastruktur cloud dan pipeline deployment otomatis.",
@@ -166,14 +166,14 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "Beginner Level",
-        href: "/kursus/digital-marketing/beginner",
+        href: "/programs/digital-marketing-intensive",
         description: "Dasar digital marketing: SEO, social media, content strategy, dan Google Ads.",
         technologies: ["Google Analytics", "Meta Ads", "Canva", "ChatGPT", "Mailchimp"],
         outcome: "Mengelola kampanye digital marketing dari awal hingga laporan.",
       },
       {
         label: "Intermediate Level",
-        href: "/kursus/digital-marketing/intermediate",
+        href: "/programs/ai-digital-marketing-bootcamp",
         description: "Marketing automation, performance marketing, dan AI-driven campaign optimization.",
         technologies: ["HubSpot", "Semrush", "Google Ads", "Meta Business", "n8n"],
         outcome: "Mengoptimalkan ROI kampanye digital menggunakan data dan AI.",
@@ -186,14 +186,14 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "Beginner Level",
-        href: "/kursus/cyber-security/beginner",
+        href: "/programs/modern-cyber-security",
         description: "Fondasi keamanan siber: networking, Linux, dan ancaman umum.",
         technologies: ["Linux", "Wireshark", "Nmap", "Kali Linux", "Metasploit"],
         outcome: "Memahami dan mengidentifikasi ancaman siber dasar.",
       },
       {
         label: "Intermediate — Ethical Hacking",
-        href: "/kursus/cyber-security/intermediate",
+        href: "/programs/modern-cyber-security",
         description: "Penetration testing, vulnerability assessment, dan security auditing.",
         technologies: ["Burp Suite", "Metasploit", "OWASP", "Python", "Nessus"],
         outcome: "Melakukan penetration testing dan menulis laporan keamanan profesional.",
@@ -206,14 +206,14 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "Manual & Automation QA",
-        href: "/kursus/qa/beginner",
+        href: "/programs/ai-based-quality-assurance",
         description: "Testing fundamentals, test case design, dan pengenalan automation testing.",
         technologies: ["Selenium", "Postman", "Jira", "TestNG", "Cypress"],
         outcome: "Menulis test case dan melakukan API testing secara mandiri.",
       },
       {
         label: "AI-Powered QA Engineering",
-        href: "/kursus/qa/intermediate",
+        href: "/programs/ai-based-quality-assurance",
         description: "Automation framework modern dan AI-assisted testing pipeline.",
         technologies: ["Playwright", "Cypress", "Jest", "GitHub Actions", "Appium"],
         outcome: "Membangun framework automation testing end-to-end berbasis AI.",
@@ -226,21 +226,21 @@ export const kursusCategories: KursusCategory[] = [
     items: [
       {
         label: "AI-Integrated Game Development",
-        href: "/kursus/game-dev",
+        href: "/programs/ai-game-development",
         description: "Desain dan pengembangan game 2D/3D dengan Unity dan integrasi AI.",
         technologies: ["Unity", "C#", "Blender", "ML-Agents", "Photon"],
         outcome: "Merilis game indie yang siap dipublikasikan di platform digital.",
       },
       {
         label: "Smart AI Coding for Kids",
-        href: "/kursus/kids",
+        href: "/programs/smart-ai-coding-kids",
         description: "Belajar coding seru untuk anak usia 8–16 tahun dengan pendekatan visual dan game.",
         technologies: ["Scratch", "Python Basics", "MIT App Inventor", "Micro:bit"],
         outcome: "Membuat program dan game sederhana secara mandiri.",
       },
       {
         label: "Microsoft Office & AI Tools",
-        href: "/kursus/ms-office",
+        href: "/programs",
         description: "Kuasai produktivitas kerja modern dengan Office 365 dan AI tools.",
         technologies: ["Excel", "PowerPoint", "Word", "Copilot", "ChatGPT"],
         outcome: "Meningkatkan produktivitas kerja harian menggunakan AI dan Office.",
