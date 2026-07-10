@@ -4,7 +4,7 @@ import AnimatedStats from "@/components/public/shared/AnimatedStats";
 import TimelineSection from "@/components/public/shared/TimelineSection";
 import Reveal from "@/components/public/shared/Reveal";
 import Image from "next/image";
-import { Target, Eye, Heart, MessageCircle } from "lucide-react";
+import { Target, Eye, Heart, MessageCircle, MapPin } from "lucide-react";
 
 export const metadata = {
   title: "Tentang Kami — HALTEV",
@@ -181,6 +181,38 @@ export default function AboutPage() {
 
         {/* Timeline */}
         <TimelineSection />
+
+        {/* Location */}
+        <section className="py-20 bg-gray-50 dark:bg-slate-900/40">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <span className="inline-block px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                Lokasi Kami
+              </span>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+                Kunjungi Kantor Pusat HALTEV
+              </h2>
+            </div>
+
+            <Reveal>
+              <div className="rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800 shadow-sm">
+                <iframe
+                  src="https://www.google.com/maps?q=South+Quarter+Dome+Tower+A+Jl+RA+Kartini+Cilandak+Jakarta+Selatan&output=embed"
+                  className="w-full h-[400px] border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Lokasi HALTEV"
+                />
+                <div className="flex items-start gap-3 p-5 bg-white dark:bg-slate-900">
+                  <MapPin className="w-5 h-5 text-cyan-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    South Quarter Dome Tower A Lt. 16, Jl. R.A. Kartini Kav. 8, Cilandak, Jakarta Selatan, DKI Jakarta 12430
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         {/* CTA */}
         <section className="relative py-24 overflow-hidden">

@@ -11,6 +11,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "HALTEV — Platform IT Learning #1 Indonesia",
   description: "Kuasai skill digital dan AI bersama HALTEV. Program Bootcamp, Kursus Reguler, dan Intensif untuk karir teknologi impianmu.",
+  icons: {
+    icon: "/img/Logo-Transparan-50x50px.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

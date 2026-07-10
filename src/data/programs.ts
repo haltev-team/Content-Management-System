@@ -6,6 +6,7 @@ export const programs: Program[] = [
     type: "bootcamp",
     title: "AI Digital Marketing Specialist Bootcamp",
     slug: "ai-digital-marketing-bootcamp",
+    syllabus_url: "/syllabus/ai-digital-marketing-bootcamp.pdf",
     short_description: "Kuasai strategi digital marketing modern berbasis AI untuk karir profesional.",
     description:
       "Program bootcamp 6 bulan yang dirancang untuk mencetak Digital Marketing Specialist siap kerja. Kamu akan belajar strategi SEO, performance ads, social media marketing, email automation, dan bagaimana mengintegrasikan AI tools modern untuk meningkatkan efektivitas kampanye. Dipandu mentor berpengalaman yang aktif di industri.",
@@ -70,6 +71,7 @@ export const programs: Program[] = [
     type: "bootcamp",
     title: "AI-Enhanced Fullstack Website Bootcamp",
     slug: "ai-fullstack-website-bootcamp",
+    syllabus_url: "/syllabus/ai-fullstack-website-bootcamp.pdf",
     short_description: "Bangun aplikasi web fullstack modern dengan bantuan AI dari nol hingga deployment.",
     description:
       "Bootcamp fullstack terlengkap di Indonesia yang mengajarkan cara membangun aplikasi web production-ready menggunakan React, Next.js, Node.js, dan PostgreSQL — diperkuat dengan AI tools untuk mempercepat pengembangan. Dari HTML/CSS dasar hingga deployment ke cloud, semua tercakup.",
@@ -134,6 +136,7 @@ export const programs: Program[] = [
     type: "bootcamp",
     title: "AI Machine Learning & Data Science Bootcamp",
     slug: "ai-machine-learning-bootcamp",
+    syllabus_url: "/syllabus/ai-machine-learning-bootcamp.pdf",
     short_description: "Pelajari machine learning, data analysis, dan AI engineering secara mendalam.",
     description:
       "Program intensif 6 bulan untuk menjadi Data Scientist dan ML Engineer profesional. Kamu akan menguasai Python, statistik, machine learning klasik hingga deep learning, dan cara men-deploy model AI ke production. Kurikulum terinspirasi dari standar Google, Meta, dan Netflix.",
@@ -198,6 +201,7 @@ export const programs: Program[] = [
     type: "bootcamp",
     title: "AI-Enhanced Fullstack Android Bootcamp",
     slug: "ai-fullstack-android-bootcamp",
+    syllabus_url: "/syllabus/ai-fullstack-android-bootcamp.pdf",
     short_description: "Jadilah Android developer profesional dengan skill AI terintegrasi.",
     description:
       "Bootcamp 6 bulan yang mempersiapkanmu menjadi React Native developer profesional. Kamu akan belajar membangun aplikasi Android dan iOS dengan React Native, Expo, Firebase, dan mengintegrasikan AI features seperti chatbot, image recognition, dan personalisasi konten.",
@@ -260,6 +264,7 @@ export const programs: Program[] = [
     type: "reguler",
     title: "Data Science & AI — Beginner",
     slug: "data-science-beginner",
+    syllabus_url: "/syllabus/data-science-beginner.pdf",
     short_description: "Mulai perjalanan data science-mu dari dasar dengan panduan mentor berpengalaman.",
     description:
       "Kursus reguler 16 sesi yang membawamu dari nol hingga mampu menganalisis data dan membangun model machine learning sederhana. Cocok untuk profesional yang ingin pivot ke data atau fresh graduate yang ingin memulai karir di bidang data science.",
@@ -318,6 +323,7 @@ export const programs: Program[] = [
     type: "reguler",
     title: "Modern Cyber Security",
     slug: "modern-cyber-security",
+    syllabus_url: "/syllabus/modern-cyber-security.pdf",
     short_description: "Pelajari keamanan siber modern, ethical hacking, dan proteksi infrastruktur digital.",
     description:
       "Kursus 16 sesi yang mengajarkan konsep keamanan siber dari dasar hingga teknik ethical hacking. Kamu akan mempelajari cara mengidentifikasi kerentanan, melakukan penetration testing dasar, dan melindungi sistem digital dari ancaman modern.",
@@ -376,6 +382,7 @@ export const programs: Program[] = [
     type: "bootcamp",
     title: "AI Web & Mobile Dev Bootcamp (React Stack)",
     slug: "ai-web-mobile-bootcamp",
+    syllabus_url: "/syllabus/ai-web-mobile-bootcamp.pdf",
     short_description: "Kuasai pengembangan web dan mobile dengan React Stack dan AI tools.",
     description:
       "Bootcamp unik yang mengajarkan web dan mobile development sekaligus menggunakan React dan React Native. Dalam 6 bulan, kamu akan membangun aplikasi web fullstack dan mobile app yang terintegrasi — skill yang sangat dicari oleh startup dan perusahaan teknologi.",
@@ -436,6 +443,7 @@ export const programs: Program[] = [
     type: "reguler",
     title: "Smart AI Coding for Kids",
     slug: "smart-ai-coding-kids",
+    syllabus_url: "/syllabus/smart-ai-coding-kids.pdf",
     short_description: "Program coding seru untuk anak-anak yang ingin belajar teknologi sejak dini.",
     description:
       "Program 16 sesi yang dirancang khusus untuk anak usia 8–16 tahun. Belajar coding dengan cara yang menyenangkan melalui game, animasi, dan proyek kreatif menggunakan Scratch dan Python Basics. Anak-anak akan mengembangkan logical thinking dan kreativitas digital.",
@@ -494,6 +502,7 @@ export const programs: Program[] = [
     type: "intensive",
     title: "AI-Integrated Game Development",
     slug: "ai-game-development",
+    syllabus_url: "/syllabus/ai-game-development.pdf",
     short_description: "Rancang dan kembangkan game modern dengan integrasi AI.",
     description:
       "Kursus intensif 24 sesi untuk mengajarkan pengembangan game 2D dan 3D menggunakan Unity dengan integrasi AI. Kamu akan belajar game design, scripting C#, physics, dan cara mengintegrasikan ML-Agents untuk membuat NPC yang cerdas.",
@@ -553,6 +562,7 @@ export const programs: Program[] = [
     type: "intensive",
     title: "Digital Marketing Intensive",
     slug: "digital-marketing-intensive",
+    syllabus_url: "/syllabus/digital-marketing-intensive.pdf",
     short_description: "Kuasai core skill digital marketing dalam waktu singkat dengan kurikulum terpadat.",
     description:
       "Versi intensif dari program digital marketing kami — 24 sesi terfokus pada skill praktis yang paling dibutuhkan industri. Cocok untuk profesional yang ingin upgrade skill cepat atau entrepreneurs yang ingin growth bisnis digital mereka.",
@@ -610,6 +620,7 @@ export const programs: Program[] = [
     type: "reguler",
     title: "AI Based Quality Assurance",
     slug: "ai-based-quality-assurance",
+    syllabus_url: "/syllabus/ai-based-quality-assurance.pdf",
     short_description: "Jadi QA Engineer profesional dengan skill automation testing berbasis AI.",
     description:
       "Kursus 16 sesi untuk menjadi QA Engineer yang menguasai manual testing, automation testing dengan Playwright/Cypress, dan AI-powered testing pipeline. Profesi QA sangat dibutuhkan di semua perusahaan teknologi.",

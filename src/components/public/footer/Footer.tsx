@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BookOpen, Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 
 const navLinks = {
   "Tentang HALTEV": [
@@ -77,11 +78,14 @@ export default function Footer() {
 
           {/* Brand + Contact */}
           <div className="lg:col-span-3">
-            <Link href="/" className="flex items-center gap-2 font-bold text-xl mb-3">
-              <BookOpen className="w-6 h-6 text-cyan-500" />
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                HALTEV
-              </span>
+            <Link href="/" className="flex items-center mb-3">
+              <Image
+                src="/img/Logo-Haltev-New.png"
+                alt="HALTEV"
+                width={160}
+                height={48}
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-1 font-medium">
               PT. HALTEV MEDIA INOVASI

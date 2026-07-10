@@ -6,14 +6,13 @@ import {
   Users,
   BarChart2,
   Calendar,
-  MapPin,
   Download,
   MessageCircle,
   ChevronRight,
   Star,
-  Award,
   ExternalLink,
   Quote,
+  PlayCircle,
 } from "lucide-react";
 import Navbar from "@/components/public/navbar/Navbar";
 import Footer from "@/components/public/footer/Footer";
@@ -33,13 +32,15 @@ import { getCategoryById } from "@/data/categories";
 import {
   PROGRAM_TYPE_LABEL,
   PROGRAM_LEVEL_LABEL,
-  SCHEDULE_FORMAT_LABEL,
   Program,
 } from "@/types";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+// Weekend batches run fewer sessions/week than weekday batches, hence the markup.
+const WEEKEND_SURCHARGE = 1.15;
 
 export async function generateStaticParams() {
   return programs
@@ -77,7 +78,9 @@ export default async function ProgramDetailPage({ params }: Props) {
   const category = getCategoryById(program.category_id);
   const instructors = getInstructorsByIds(program.instructor_ids);
   const schedules = getSchedulesByProgramId(program.id);
-  const openSchedules = schedules.filter((s) => s.is_open);
+  const openSchedules = schedules.filter(
+    (s) => s.is_open && s.seats_filled < s.seats_total,
+  );
   const programTestimonials = getTestimonialsByProgramId(program.id);
   const testimonials = programTestimonials.length >= 3
     ? programTestimonials.slice(0, 3)
@@ -111,10 +114,6 @@ export default async function ProgramDetailPage({ params }: Props) {
         currency: "IDR",
         maximumFractionDigits: 0,
       }).format(program.price)
-    : null;
-
-  const discountPercent = program.discounted_price
-    ? Math.round(((program.price - program.discounted_price) / program.price) * 100)
     : null;
 
   return (
@@ -158,7 +157,7 @@ export default async function ProgramDetailPage({ params }: Props) {
               </span>
             </nav>
 
-            <div className="grid lg:grid-cols-[1fr_360px] gap-12 items-start">
+            <div className="grid lg:grid-cols-[1fr_420px] gap-12 items-start">
               {/* Left */}
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-5">
@@ -183,7 +182,7 @@ export default async function ProgramDetailPage({ params }: Props) {
                 </p>
 
                 {/* Stats */}
-                <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
+                <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-8">
                   <span className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-cyan-600 dark:text-cyan-500" />
                     <span>{durationLabel}</span>
@@ -205,33 +204,35 @@ export default async function ProgramDetailPage({ params }: Props) {
                     </span>
                   )}
                 </div>
+
+                {/* Daftar CTA */}
+                {openSchedules.length > 0 ? (
+                  <a
+                    href="https://haltev.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/20"
+                  >
+                    Daftar Sekarang
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-gray-500 font-semibold text-sm cursor-not-allowed">
+                    Kelas Penuh
+                  </span>
+                )}
               </div>
 
-              {/* Enrollment Card — desktop */}
-              <div className="hidden lg:block">
-                <EnrollCard
-                  formattedPrice={formattedPrice}
-                  originalPrice={originalPrice}
-                  discountPercent={discountPercent}
-                  programTitle={program.title}
-                  openCount={openSchedules.length}
-                  syllabusUrl={program.syllabus_url}
-                />
+              {/* Video preview — desktop sidebar */}
+              <div className="hidden lg:block mt-10">
+                <VideoPreviewPlaceholder programTitle={program.title} />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ─── Mobile Enroll Card ────────────────────────────────────────── */}
+        {/* ─── Mobile Video Preview ─────────────────────────────────────── */}
         <div className="lg:hidden px-4 pt-6 relative z-10">
-          <EnrollCard
-            formattedPrice={formattedPrice}
-            originalPrice={originalPrice}
-            discountPercent={discountPercent}
-            programTitle={program.title}
-            openCount={openSchedules.length}
-            syllabusUrl={program.syllabus_url}
-          />
+          <VideoPreviewPlaceholder programTitle={program.title} />
         </div>
 
         {/* ─── Main Content ─────────────────────────────────────────────── */}
@@ -310,6 +311,17 @@ export default async function ProgramDetailPage({ params }: Props) {
                 </span>
               </div>
               <CurriculumAccordion phases={program.phases} />
+              {program.syllabus_url && (
+                <div className="flex justify-center mt-6">
+                  <a
+                    href={program.syllabus_url}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 font-medium text-sm hover:bg-blue-100 dark:hover:bg-blue-500/15 hover:border-blue-300 dark:hover:border-blue-500/30 transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download Silabus
+                  </a>
+                </div>
+              )}
             </section>
           )}
 
@@ -366,109 +378,125 @@ export default async function ProgramDetailPage({ params }: Props) {
             </section>
           )}
 
-          {/* Schedules — 2-col grid */}
-          {schedules.length > 0 && (
-            <section>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-                Jadwal Kelas
-              </h2>
-              <div className={`grid gap-4 ${schedules.length > 1 ? "lg:grid-cols-2" : "max-w-2xl mx-auto"}`}>
-                {schedules.map((sch) => {
-                  const seatsLeft = sch.seats_total - sch.seats_filled;
-                  const seatsPercent = Math.round((sch.seats_filled / sch.seats_total) * 100);
+          {/* Biaya Kelas — Weekday/Weekend pricing cards */}
+          <section>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 text-center">
+              Biaya Kelas
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 text-sm text-center mb-10">
+              Pilih jadwal yang paling sesuai dengan aktivitasmu
+            </p>
 
-                  return (
-                    <div
-                      key={sch.id}
-                      className={`p-5 rounded-2xl border transition-colors ${
-                        sch.is_open
-                          ? "bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800"
-                          : "bg-gray-50 dark:bg-slate-900/50 border-gray-200 dark:border-slate-800/50 opacity-70"
-                      }`}
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {/* Weekday Card */}
+              <div className="flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg hover:shadow-cyan-500/5 hover:border-cyan-300 dark:hover:border-cyan-500/40 transition-all duration-300">
+                {/* Header */}
+                <div className="px-7 pt-7 pb-5 border-b border-gray-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-cyan-600 dark:text-cyan-400 font-bold text-base">Weekday Course</span>
+                    <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 text-xs font-medium">Senin – Jumat</span>
+                  </div>
+                  {originalPrice && (
+                    <p className="text-gray-400 dark:text-gray-500 line-through text-base mb-1">
+                      {originalPrice}
+                    </p>
+                  )}
+                  <p className="text-3xl font-bold text-gray-900 dark:text-white">
+                    {formattedPrice}
+                  </p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Tersedia kelas pagi, siang & malam</p>
+                </div>
+                {/* Features */}
+                <div className="flex-1 px-7 py-5">
+                  <ul className="space-y-3">
+                    {[
+                      ...program.features.slice(0, 5),
+                      "Online & offline class tersedia",
+                      "Garansi mengulang sampai bisa",
+                    ].map((feat, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
+                        <Check className="w-4 h-4 text-cyan-500 flex-shrink-0 mt-0.5" />
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {/* CTA */}
+                <div className="px-7 pb-7">
+                  {openSchedules.length > 0 ? (
+                    <a
+                      href="https://haltev.id/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-md shadow-blue-500/20"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
-                              {sch.title}
-                            </h3>
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                                sch.is_open
-                                  ? "bg-green-100 dark:bg-green-500/15 text-green-700 dark:text-green-400"
-                                  : "bg-gray-100 dark:bg-slate-700 text-gray-500 dark:text-gray-400"
-                              }`}
-                            >
-                              {sch.is_open ? "Terbuka" : "Penuh"}
-                            </span>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="w-3.5 h-3.5" />
-                              {new Date(sch.start_date).toLocaleDateString("id-ID", {
-                                day: "numeric",
-                                month: "long",
-                                year: "numeric",
-                              })}{" "}
-                              —{" "}
-                              {new Date(sch.end_date).toLocaleDateString("id-ID", {
-                                day: "numeric",
-                                month: "long",
-                                year: "numeric",
-                              })}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5" />
-                              {sch.location}
-                            </span>
-                            <span className="capitalize">{SCHEDULE_FORMAT_LABEL[sch.format]}</span>
-                          </div>
-                        </div>
-                        {sch.is_open && (
-                          <Link
-                            href="/daftar"
-                            className="flex-shrink-0 px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-semibold hover:opacity-90 transition-opacity"
-                          >
-                            Daftar
-                          </Link>
-                        )}
-                      </div>
-
-                      {/* Seat bar */}
-                      <div>
-                        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-1.5">
-                          <span>{sch.seats_filled}/{sch.seats_total} kursi terisi</span>
-                          <span className={seatsLeft <= 5 ? "text-red-500 font-semibold" : ""}>
-                            {seatsLeft > 0 ? `${seatsLeft} kursi tersisa` : "Penuh"}
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-gray-200 dark:bg-slate-700 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all ${
-                              seatsPercent >= 90
-                                ? "bg-red-500"
-                                : seatsPercent >= 70
-                                ? "bg-amber-500"
-                                : "bg-gradient-to-r from-cyan-500 to-blue-600"
-                            }`}
-                            style={{ width: `${seatsPercent}%` }}
-                          />
-                        </div>
-                        <p className="text-xs text-gray-500 dark:text-gray-500 mt-1.5">
-                          Pendaftaran ditutup:{" "}
-                          {new Date(sch.registration_deadline).toLocaleDateString("id-ID", {
-                            day: "numeric",
-                            month: "long",
-                            year: "numeric",
-                          })}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+                      Pilih Kelas Weekday
+                    </a>
+                  ) : (
+                    <span className="flex items-center justify-center w-full py-3 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-gray-500 font-semibold text-sm cursor-not-allowed">
+                      Kelas Penuh
+                    </span>
+                  )}
+                </div>
               </div>
-            </section>
-          )}
+
+              {/* Weekend Card */}
+              <div className="flex flex-col rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-400 dark:border-cyan-500/60 overflow-hidden shadow-lg shadow-cyan-500/10 relative">
+                {/* Header */}
+                <div className="px-7 pt-7 pb-5 border-b border-cyan-100 dark:border-cyan-500/10">
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-cyan-600 dark:text-cyan-400 font-bold text-base">Weekend Course</span>
+                    <span className="px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">Sabtu – Minggu</span>
+                  </div>
+                  {originalPrice && (
+                    <p className="text-gray-400 dark:text-gray-500 line-through text-base mb-1">
+                      {new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Math.round(program.price * WEEKEND_SURCHARGE))}
+                    </p>
+                  )}
+                  <p className="text-3xl font-bold text-gray-900 dark:text-white">
+                    {new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Math.round((program.discounted_price ?? program.price) * WEEKEND_SURCHARGE))}
+                  </p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Tersedia kelas pagi, siang & malam</p>
+                </div>
+                {/* Features */}
+                <div className="flex-1 px-7 py-5">
+                  <ul className="space-y-3">
+                    {[
+                      ...program.features.slice(0, 5),
+                      "Online & offline class tersedia",
+                      "Garansi mengulang sampai bisa",
+                    ].map((feat, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
+                        <Check className="w-4 h-4 text-cyan-500 flex-shrink-0 mt-0.5" />
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {/* CTA */}
+                <div className="px-7 pb-7">
+                  {openSchedules.length > 0 ? (
+                    <a
+                      href="https://haltev.id/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-md shadow-blue-500/20"
+                    >
+                      Pilih Kelas Weekend
+                    </a>
+                  ) : (
+                    <span className="flex items-center justify-center w-full py-3 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-gray-500 font-semibold text-sm cursor-not-allowed">
+                      Kelas Penuh
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-6">
+              * Harga dapat berbeda tergantung batch dan promo yang berlaku. Hubungi kami untuk info terkini.
+            </p>
+          </section>
 
           {/* Testimonials — 3-col full width */}
           {testimonials.length > 0 && (
@@ -535,32 +563,26 @@ export default async function ProgramDetailPage({ params }: Props) {
             </section>
           )}
 
-          {/* Bottom CTA */}
-          <section className="p-8 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-50 dark:from-slate-900 dark:to-slate-800 border border-gray-200 dark:border-slate-700 text-center">
-            <Award className="w-10 h-10 text-cyan-600 dark:text-cyan-400 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-              Siap Memulai Perjalanan Belajarmu?
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 max-w-md mx-auto">
-              Daftarkan diri sekarang dan dapatkan konsultasi gratis dengan tim kami untuk
-              menentukan jalur belajar terbaik.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/daftar"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/20"
-              >
-                Daftar Sekarang
-              </Link>
+          {/* Consultation CTA */}
+          <section className="max-w-2xl mx-auto text-center py-4">
+            <div className="p-8 rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-500/5 dark:to-blue-500/5 border border-cyan-100 dark:border-cyan-500/15">
+              <MessageCircle className="w-10 h-10 text-cyan-500 mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                Masih bingung mau pilih kelas apa?
+              </h3>
+              <p className="text-gray-500 dark:text-gray-400 text-sm mb-6 max-w-sm mx-auto">
+                Tim konsultan kami siap bantu kamu menemukan program yang paling sesuai dengan tujuan karir dan latar belakangmu — gratis!
+              </p>
               <Link
                 href="/konsultasi"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 hover:border-white/60 text-white font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/20"
               >
                 <MessageCircle className="w-4 h-4" />
-                Konsultasi Gratis
+                Konsultasi Gratis Sekarang
               </Link>
             </div>
           </section>
+
         </div>
       </main>
       <Footer />
@@ -568,93 +590,20 @@ export default async function ProgramDetailPage({ params }: Props) {
   );
 }
 
-// ─── Enrollment card ──────────────────────────────────────────────────────────
+// ─── Video preview placeholder ─────────────────────────────────────────────
 
-function EnrollCard({
-  formattedPrice,
-  originalPrice,
-  discountPercent,
-  programTitle,
-  openCount,
-  syllabusUrl,
-}: {
-  formattedPrice: string;
-  originalPrice: string | null;
-  discountPercent: number | null;
-  programTitle: string;
-  openCount: number;
-  syllabusUrl?: string;
-}) {
+function VideoPreviewPlaceholder({ programTitle }: { programTitle: string }) {
   return (
-    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-xl shadow-black/5 dark:shadow-black/40 p-6 sticky top-20">
-      {/* Price */}
-      <div className="mb-5">
-        <div className="flex items-baseline gap-3 mb-1">
-          <span className="text-3xl font-bold text-gray-900 dark:text-white">
-            {formattedPrice}
-          </span>
-          {discountPercent && (
-            <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-500/15 text-red-600 dark:text-red-400 text-xs font-bold">
-              -{discountPercent}%
-            </span>
-          )}
-        </div>
-        {originalPrice && (
-          <p className="text-gray-400 dark:text-gray-500 text-sm line-through">{originalPrice}</p>
-        )}
-        {openCount > 0 && (
-          <p className="text-green-600 dark:text-green-400 text-xs mt-1.5 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" />
-            {openCount} jadwal terbuka
-          </p>
-        )}
+    <div className="rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800 shadow-md">
+      <div className="relative aspect-video bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+        <PlayCircle className="w-20 h-20 text-white/90" strokeWidth={1.5} />
       </div>
-
-      {/* Actions */}
-      <div className="space-y-3 mb-5">
-        <Link
-          href="/daftar"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/20"
-        >
-          Daftar Sekarang
-        </Link>
-        <Link
-          href="/konsultasi"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-800 dark:text-white font-semibold text-sm hover:bg-gray-50 dark:hover:bg-slate-700 hover:border-gray-400 dark:hover:border-slate-500 transition-colors shadow-sm"
-        >
-          <MessageCircle className="w-4 h-4" />
-          Konsultasi Gratis
-        </Link>
-        {syllabusUrl && (
-          <a
-            href={syllabusUrl}
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-400 font-medium text-sm hover:border-gray-300 dark:hover:border-slate-500 hover:text-gray-800 dark:hover:text-gray-300 transition-colors"
-          >
-            <Download className="w-4 h-4" />
-            Download Silabus
-          </a>
-        )}
-      </div>
-
-      {/* Key info */}
-      <div className="pt-5 border-t border-gray-100 dark:border-slate-800 space-y-2.5 text-sm">
-        <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-          <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-          Sertifikat kelulusan HALTEV
-        </p>
-        <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-          <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-          Akses rekaman seumur hidup
-        </p>
-        <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-          <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-          Career support & job placement
-        </p>
-        <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-          <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-          Akses komunitas alumni aktif
+      <div className="px-5 py-3.5 bg-white dark:bg-slate-900">
+        <p className="text-gray-700 dark:text-gray-300 text-sm font-medium truncate">
+          Cuplikan Kelas — {programTitle}
         </p>
       </div>
     </div>
   );
 }
+

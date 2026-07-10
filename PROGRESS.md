@@ -171,6 +171,88 @@ Halaman dibuat dengan tampilan "sedang dalam pengembangan":
 
 ---
 
+---
+
+### ✅ Animasi Scroll (Reveal Component)
+- Buat komponen `Reveal.tsx` — wrapper ringan framer-motion (`opacity + y/x translate`, 0.4s ease-out)
+- Dipasang di: halaman About (hero, visi/misi cards, values, CTA), halaman Programs (hero text), semua 10 halaman placeholder
+- Animasi `viewport={{ once: false }}` — muncul lagi kalau scroll balik ke atas
+- Arah animasi berbeda per elemen: `left`, `right`, `up` dengan stagger delay
+
+---
+
+### ✅ Fix Misi Bullets (Tentang Kami)
+- Ganti `→` arrow span menjadi `<ul className="list-disc list-inside marker:text-cyan-500">`
+- Bullet rapi dan sejajar, warna cyan sesuai tema
+
+---
+
+### ✅ Search Kelas Program (`/programs`)
+- Tambah search bar di atas filter dropdown (input full-width, icon kaca pembesar, tombol ✕ clear)
+- Search param `q` di URL — debounce 350ms, tidak reload per keystroke
+- Filter berdasarkan `title` + `short_description` (case-insensitive)
+- Kombinasi dengan filter type/level/category/audience
+- Hasil count berubah: `"X program untuk "query""`
+
+---
+
+### ✅ Status Badge Kelas (Program Card)
+- Tiap card kini punya badge status di pojok kiri bawah foto:
+  - 🟢 **Buka Pendaftaran** — `is_open: true` + masih ada kursi
+  - 🔵 **Sedang Berjalan** — batch sudah mulai, belum selesai
+  - 🟠 **Kelas Penuh** — `is_open: true` tapi semua kursi penuh
+  - ⚫ **Ditutup** — tidak ada jadwal aktif
+- Badge punya dot `animate-pulse`
+- Helper `getProgramStatus()` ditambah ke `src/data/schedules.ts`
+
+---
+
+### ✅ Kurikulum Accordion Animasi (`/programs/[slug]`)
+- Buat komponen `CurriculumAccordion.tsx` — klik fase untuk expand/collapse
+- Animasi: tinggi `height: 0 → auto` smooth (framer-motion AnimatePresence), chevron rotate 180°
+- Saat aktif: nomor fase jadi gradient cyan-blue, judul cyan
+- Topik muncul stagger per item
+- Hanya 1 fase terbuka sekaligus
+
+---
+
+### ✅ Learning Journey Ditambah ke Semua Program
+Program yang sebelumnya tidak punya `phases` kini sudah dilengkapi (masing-masing 4 fase):
+| Program | Topik Utama |
+|---|---|
+| Data Science & AI — Beginner | Python → EDA → Visualisasi → ML Intro |
+| Modern Cyber Security | Networking → Threats → Pentest → Defensive |
+| AI Web & Mobile Bootcamp | React → Next.js → React Native → Deploy |
+| Smart AI Coding for Kids | Scratch → Game → Python → Showcase |
+| AI Game Development | Unity → Game Design → 3D+AI → Publish |
+| Digital Marketing Intensive | Research → Paid Ads → SEO/Content → Analytics |
+| AI Based Quality Assurance | Manual Testing → Automation → API/Perf → CI/CD |
+
+---
+
+### ✅ Layout Halaman Slug Diperbaiki
+- Hapus wrapper `max-w-3xl` tunggal yang bikin semua konten ke kiri dan ada ruang kosong
+- Tiap section punya lebar sendiri:
+  - Tentang Program: `max-w-3xl` (kiri, prose)
+  - Yang Akan Kamu Pelajari: full width, **3-col grid**
+  - Keunggulan Program: `max-w-4xl` centered, **2-col grid**
+  - Kurikulum: `max-w-4xl` centered
+  - Instruktur: `max-w-4xl`, **2-col** kalau > 1 instruktur
+  - Jadwal Kelas: full width, **2-col grid** kalau > 1 jadwal
+  - Kata Alumni: full width, **3-col grid** — selalu 3 (diisi dari featured kalau kurang)
+  - FAQ: `max-w-3xl` centered
+- Semua heading section di-center biar balance
+
+---
+
+### ✅ Tombol Konsultasi Gratis
+- Sebelumnya: border tipis transparan, kurang keliatan
+- Sekarang: solid `bg-white dark:bg-slate-800` + border jelas (di atas bg terang), atau `bg-white/15` semi-transparan (di atas bg gelap)
+- Ditambah icon `MessageCircle` di semua tombol Konsultasi Gratis
+- Update di 5 lokasi: Hero, About (hero + CTA), slug (EnrollCard + bottom CTA)
+
+---
+
 ### 📝 TODO / Belum Selesai
 - [ ] Ganti foto placeholder popup ads dengan desain dari designer (340 × 256px)
 - [ ] Ganti foto dummy program card dengan foto asli (360 × 240px)

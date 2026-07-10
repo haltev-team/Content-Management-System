@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Moon, Sun, BookOpen, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, ChevronDown, Moon, Sun, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   bootcampItems,
@@ -395,17 +396,21 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-            <BookOpen className="w-6 h-6 text-cyan-500" />
-            <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
-              HALTEV
-            </span>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/img/Logo-Haltev-New.png"
+              alt="HALTEV"
+              width={160}
+              height={48}
+              className="h-10 w-auto"
+              priority
+            />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6">
+          {/* Desktop Nav — centered in remaining space */}
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-6">
             <NavDropdownItem label="Bootcamp" href="/programs?type=bootcamp">
               <DropdownMenu items={bootcampItems} />
             </NavDropdownItem>
@@ -430,7 +435,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto lg:ml-0">
             <button
               onClick={toggle}
               className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
@@ -438,13 +443,6 @@ export default function Navbar() {
             >
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-
-            <Link
-              href="#"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity shadow-md shadow-blue-500/20"
-            >
-              Daftar Sekarang
-            </Link>
 
             <button
               className="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
@@ -479,14 +477,6 @@ export default function Navbar() {
               >
                 Tentang Kami
               </Link>
-              <div className="pt-4">
-                <Link
-                  href="#"
-                  className="block w-full text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold"
-                >
-                  Daftar Sekarang
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}

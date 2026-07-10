@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Clock, BarChart2, Users } from "lucide-react";
 import {
   Program,
@@ -51,21 +50,33 @@ const statusConfig: Record<ProgramStatus, { label: string; className: string; do
 };
 
 const categoryGradient: Record<string, string> = {
-  "cat-1": "from-blue-600/20 to-cyan-500/10",
-  "cat-2": "from-indigo-600/20 to-blue-500/10",
-  "cat-3": "from-pink-600/20 to-rose-500/10",
-  "cat-4": "from-red-600/20 to-orange-500/10",
-  "cat-5": "from-green-600/20 to-teal-500/10",
-  "cat-6": "from-purple-600/20 to-violet-500/10",
-  "cat-7": "from-slate-600/20 to-gray-500/10",
-  "cat-8": "from-yellow-600/20 to-amber-500/10",
-  "cat-9": "from-sky-600/20 to-blue-500/10",
+  "cat-1": "from-blue-600 to-cyan-500",
+  "cat-2": "from-indigo-600 to-blue-500",
+  "cat-3": "from-pink-600 to-rose-500",
+  "cat-4": "from-red-600 to-orange-500",
+  "cat-5": "from-green-600 to-teal-500",
+  "cat-6": "from-purple-600 to-violet-500",
+  "cat-7": "from-slate-600 to-gray-500",
+  "cat-8": "from-yellow-600 to-amber-500",
+  "cat-9": "from-sky-600 to-blue-500",
 };
+
+function getInitials(title: string): string {
+  const words = title
+    .replace(/[&/-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && w.toLowerCase() !== "dan");
+  return words
+    .slice(0, 3)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+}
 
 export default function ProgramCard({ program }: { program: Program }) {
   const category = getCategoryById(program.category_id);
   const gradient =
-    categoryGradient[program.category_id] ?? "from-blue-600/20 to-cyan-500/10";
+    categoryGradient[program.category_id] ?? "from-blue-600 to-cyan-500";
   const durationLabel =
     program.type === "bootcamp"
       ? `${program.duration_weeks / 4} Bulan`
@@ -73,10 +84,9 @@ export default function ProgramCard({ program }: { program: Program }) {
         ? "24 Sesi"
         : "16 Sesi";
 
-  const openSchedule = getSchedulesByProgramId(program.id).find(
-    (s) => s.is_open,
-  );
-  const status = getProgramStatus(program.id);
+  const programSchedules = getSchedulesByProgramId(program.id);
+  const openSchedule = programSchedules.find((s) => s.is_open);
+  const status = getProgramStatus(program.id, programSchedules);
   const statusCfg = statusConfig[status];
 
   const formattedPrice = new Intl.NumberFormat("id-ID", {
@@ -88,14 +98,12 @@ export default function ProgramCard({ program }: { program: Program }) {
   return (
     <div className="group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/80 dark:hover:shadow-black/30 overflow-hidden h-full">
       {/* Thumbnail */}
-      <div className="relative h-60 overflow-hidden bg-slate-100 dark:bg-slate-800">
-        <Image
-          src={`https://picsum.photos/seed/${program.id}/600/300`}
-          alt={program.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-          sizes="(max-width: 768px) 100vw, 400px"
-        />
+      <div
+        className={`relative h-60 overflow-hidden bg-gradient-to-br ${gradient} flex items-center justify-center`}
+      >
+        <span className="text-white/25 font-black text-7xl leading-none select-none tracking-tight group-hover:scale-105 transition-transform duration-500">
+          {getInitials(program.title)}
+        </span>
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         <div className="absolute top-3 left-3 flex items-center gap-2">
           <span

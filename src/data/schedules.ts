@@ -175,8 +175,11 @@ export function getOpenSchedules(): Schedule[] {
 
 export type ProgramStatus = "open" | "running" | "full" | "closed";
 
-export function getProgramStatus(programId: string): ProgramStatus {
-  const list = getSchedulesByProgramId(programId);
+export function getProgramStatus(
+  programId: string,
+  preFetchedSchedules?: Schedule[],
+): ProgramStatus {
+  const list = preFetchedSchedules ?? getSchedulesByProgramId(programId);
   if (list.length === 0) return "closed";
 
   const today = new Date();

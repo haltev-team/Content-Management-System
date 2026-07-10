@@ -48,6 +48,10 @@ export default function ProgramFilters({
   const [query, setQuery] = useState(activeQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    setQuery(activeQuery);
+  }, [activeQuery]);
+
   const update = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
     if (value === "all" || value === "") {
@@ -67,6 +71,7 @@ export default function ProgramFilters({
   };
 
   const clearSearch = () => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
     setQuery("");
     update("q", "");
   };
